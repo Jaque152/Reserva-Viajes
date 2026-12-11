@@ -36,16 +36,16 @@ export default function PagoFolioPage() {
       activityId: 0,
       experience: {
         id: 0,
-        title: "Viaje a la Medida Destinos Claros",
+        title: "Viaje a la Medida Reserva Viajes",
         slug: "viaje-a-la-medida",
         plan_type: "Folio Personalizado",
         destination: "Múltiples Destinos",
         price: montoNumerico,
         currency: "MXN",
         tax_included: true,
-        description: `Pago asociado al folio: ${folio}`,
+        description: `Liquidación de folio: ${folio}`,
         suggested_route: [],
-        included: ["Itinerario personalizado", "Atención directa", "Experiencias confirmadas"],
+        included: ["Itinerario a la medida", "Coordinación personalizada", "Experiencias confirmadas"],
         logistics: {},
         category_id: 0,
         images: ["https://images.unsplash.com/photo-1653611540493-b3a896319fbf?q=80&w=1000&auto=format&fit=crop"]
@@ -77,13 +77,13 @@ export default function PagoFolioPage() {
 
           <div className="mb-10 text-center">
             <span className="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold mb-4">
-              <ShieldCheck className="w-3.5 h-3.5 text-primary" /> <T>Pago con folio</T>
+              <ShieldCheck className="w-3.5 h-3.5 text-primary" /> <T>Pago por folio</T>
             </span>
-            <h1 className="text-4xl md:text-5xl font-serif font-semibold text-foreground mb-3">
+            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-3">
               <T>Liquida tu cotización</T>
             </h1>
             <p className="text-base text-muted-foreground max-w-lg mx-auto leading-relaxed">
-              <T>Ingresa el monto y los datos de tu folio asignado para agregarlo al carrito y completar tu pago.</T>
+              <T>Captura el monto acordado y el número de folio para sumarlo al carrito y completar tu pago en línea.</T>
             </p>
           </div>
 
@@ -92,24 +92,24 @@ export default function PagoFolioPage() {
 
               <div className="bg-secondary/35 border border-border rounded-2xl p-6">
                 <label className="block text-xs font-semibold text-primary mb-2">
-                  <T>Monto a pagar (MXN)</T>
+                  <T>Importe total (MXN)</T>
                 </label>
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl md:text-4xl font-serif font-semibold text-muted-foreground">$</span>
+                  <span className="text-3xl md:text-4xl font-display font-bold text-muted-foreground">$</span>
                   <input
                     type="text"
                     value={monto}
                     onChange={handleMontoChange}
                     placeholder="0.00"
                     required
-                    className="bg-transparent text-4xl md:text-5xl font-serif font-semibold text-foreground focus:outline-none w-full placeholder:text-muted-foreground/30"
+                    className="bg-transparent text-4xl md:text-5xl font-display font-bold text-foreground focus:outline-none w-full placeholder:text-muted-foreground/30"
                   />
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
-                  <label className={labelClass}><T>Nombre del titular</T></label>
+                  <label className={labelClass}><T>Nombre completo</T></label>
                   <input type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} required placeholder="Tu nombre" className={inputClass} />
                 </div>
                 <div>
@@ -117,8 +117,8 @@ export default function PagoFolioPage() {
                   <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="correo@ejemplo.com" className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}><T>Folio asignado</T></label>
-                  <input type="text" value={folio} onChange={(e) => setFolio(e.target.value.toUpperCase())} required placeholder="DC-001" className={`${inputClass} uppercase tracking-wider`} />
+                  <label className={labelClass}><T>Folio de cotización</T></label>
+                  <input type="text" value={folio} onChange={(e) => setFolio(e.target.value.toUpperCase())} required placeholder="RV-001" className={`${inputClass} uppercase tracking-wider`} />
                 </div>
                 <div>
                   <label className={labelClass}><T>Fecha de inicio</T></label>

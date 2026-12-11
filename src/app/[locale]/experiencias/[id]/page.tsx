@@ -12,7 +12,7 @@ import { useT } from "@/hooks/useT";
 import { useLocale } from 'next-intl';
 import { Check, Minus, Plus, Loader2, MapPin, Clock, ArrowRight } from "lucide-react";
 
-const BRAND_KEY = "destinos_claros";
+const BRAND_KEY = "reserva_viajes";
 
 interface WidgetProps {
   experience: Experience;
@@ -42,20 +42,20 @@ const BookingWidget = ({
       <div className="p-7 md:p-8 flex flex-col">
         <div className="mb-6 pb-6 border-b border-border">
           <span className="text-xs font-medium text-muted-foreground block mb-1">
-            <T>Precio por persona</T>
+            <T>Tarifa por viajero</T>
           </span>
-          <span className="text-3xl md:text-4xl font-serif font-semibold text-foreground block">
+          <span className="text-3xl md:text-4xl font-display font-bold text-foreground block">
             {formatPrice(experience.price)}
           </span>
           <span className="inline-block mt-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-[11px] font-semibold">
-            <T>IVA incluido · Tarifa transparente</T>
+            <T>IVA incluido · Confirmación inmediata</T>
           </span>
         </div>
 
         <div className="space-y-5">
           {isPersonalized && (
             <div>
-              <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Destino específico</T></label>
+              <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Ciudad o región elegida</T></label>
               <input
                 type="text"
                 value={customDestination}
@@ -67,7 +67,7 @@ const BookingWidget = ({
           )}
 
           <div>
-            <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Fecha de la experiencia</T></label>
+            <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Elige tu fecha</T></label>
             <input
               type="date"
               value={selectedDate}
@@ -79,7 +79,7 @@ const BookingWidget = ({
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Número de personas</T></label>
+            <label className="text-xs font-semibold text-foreground/80 mb-2 block"><T>Cantidad de viajeros</T></label>
             <div className="flex items-center justify-between border border-border rounded-xl h-12 bg-background px-2">
               <button
                 type="button"
@@ -107,7 +107,7 @@ const BookingWidget = ({
           disabled={!selectedDate || isAdding || (isPersonalized && !customDestination.trim())}
         >
           {isAdding ? <Loader2 className="animate-spin w-4 h-4" /> : null}
-          {isAdding ? <T>Agregando...</T> : <T>Reservar lugar</T>}
+          {isAdding ? <T>Agregando...</T> : <T>Apartar lugar</T>}
           {!isAdding && <ArrowRight className="w-4 h-4" />}
         </button>
       </div>
@@ -120,7 +120,7 @@ export default function ExperienceDetailPage() {
   const router = useRouter();
   const locale = useLocale();
   const { addToCart } = useCart();
-  const phDestino = useT("Ej. Oaxaca, Los Cabos, Tulum...");
+  const phDestino = useT("Ej. Riviera Maya, Oaxaca, Baja California...");
 
   const [experience, setExperience] = useState<Experience | null>(null);
   const [loading, setLoading] = useState(true);
@@ -218,7 +218,7 @@ export default function ExperienceDetailPage() {
               )}
             </div>
 
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-semibold text-foreground leading-tight max-w-4xl">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-foreground leading-tight max-w-4xl">
               <T>{experience.title}</T>
             </h1>
           </header>
@@ -235,8 +235,8 @@ export default function ExperienceDetailPage() {
 
             <div className="lg:col-span-7 space-y-10">
               <section className="bg-card border border-border rounded-3xl p-7 md:p-8 shadow-sm">
-                <h2 className="text-2xl font-serif font-semibold text-foreground mb-4">
-                  <T>Sobre esta experiencia</T>
+                <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+                  <T>Detalles de la experiencia</T>
                 </h2>
                 <p className="text-muted-foreground text-base leading-relaxed whitespace-pre-wrap">
                   <T>{experience.description}</T>
@@ -245,8 +245,8 @@ export default function ExperienceDetailPage() {
 
               {experience.suggested_route && experience.suggested_route.length > 0 && (
                 <section className="bg-card border border-border rounded-3xl p-7 md:p-8 shadow-sm">
-                  <h2 className="text-2xl font-serif font-semibold text-foreground mb-6">
-                    <T>Recorrido sugerido</T>
+                  <h2 className="text-2xl font-display font-bold text-foreground mb-6">
+                    <T>Itinerario paso a paso</T>
                   </h2>
                   <div className="flex flex-col gap-4">
                     {experience.suggested_route.map((step, i) => (
@@ -268,7 +268,7 @@ export default function ExperienceDetailPage() {
                   <div className="bg-secondary/40 border border-border rounded-3xl p-6 md:p-7">
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground mb-5 flex items-center gap-2">
                       <Check className="w-4 h-4 text-primary" />
-                      <T>Qué incluye</T>
+                      <T>Incluido en tu reserva</T>
                     </h3>
                     <ul className="space-y-3">
                       {experience.included.map((inc, i) => (
@@ -285,7 +285,7 @@ export default function ExperienceDetailPage() {
                   <div className="bg-card border border-border rounded-3xl p-6 md:p-7">
                     <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-5 flex items-center gap-2">
                       <Minus className="w-4 h-4 text-muted-foreground" />
-                      <T>No incluye</T>
+                      <T>No incluido</T>
                     </h3>
                     <ul className="space-y-3">
                       {experience.logistics.no_incluye.map((noInc, i) => (

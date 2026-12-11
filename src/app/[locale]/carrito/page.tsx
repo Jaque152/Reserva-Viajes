@@ -24,13 +24,13 @@ export default function CarritoPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-8 border-b border-border">
             <div>
               <span className="inline-block text-xs font-semibold text-primary uppercase tracking-wider mb-3">
-                <T>Tu itinerario</T>
+                <T>Tu selección de viaje</T>
               </span>
-              <h1 className="text-4xl md:text-5xl font-serif font-semibold text-foreground mb-2">
-                <T>Experiencias seleccionadas</T>
+              <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-2">
+                <T>Carrito de reservas</T>
               </h1>
               <p className="text-base text-muted-foreground">
-                {cart.items.length} {cart.items.length === 1 ? <T>ruta agregada</T> : <T>rutas agregadas</T>}.
+                {cart.items.length} {cart.items.length === 1 ? <T>experiencia apartada</T> : <T>experiencias apartadas</T>}.
               </p>
             </div>
             {cart.items.length > 0 && (
@@ -38,7 +38,7 @@ export default function CarritoPage() {
                 onClick={clearCart}
                 className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors self-start md:self-auto"
               >
-                <Trash2 className="w-4 h-4" /> <T>Vaciar carrito</T>
+                <Trash2 className="w-4 h-4" /> <T>Limpiar selección</T>
               </button>
             )}
           </div>
@@ -48,15 +48,15 @@ export default function CarritoPage() {
               <div className="w-16 h-16 rounded-full bg-secondary text-primary flex items-center justify-center mb-6">
                 <Compass className="w-8 h-8" strokeWidth={1.5} />
               </div>
-              <h2 className="text-3xl font-serif font-semibold text-foreground mb-3"><T>Tu itinerario está vacío</T></h2>
+              <h2 className="text-3xl font-display font-bold text-foreground mb-3"><T>Aún no hay experiencias en tu carrito</T></h2>
               <p className="text-muted-foreground mb-8 max-w-md leading-relaxed">
-                <T>Aún no has agregado ninguna ruta. Explora nuestro catálogo y elige tu próxima experiencia gastronómica.</T>
+                <T>Descubre nuestras rutas gastronómicas y culturales por México y arma tu próximo recorrido.</T>
               </p>
               <Link
                 href={`/${locale}/experiencias`}
                 className="px-8 py-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-colors inline-flex items-center gap-2.5 shadow-md"
               >
-                <T>Explorar rutas</T>
+                <T>Ver catálogo</T>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -90,7 +90,7 @@ export default function CarritoPage() {
                             </button>
                           </div>
 
-                          <h3 className="text-xl md:text-2xl font-serif font-semibold text-foreground mb-3">
+                          <h3 className="text-xl md:text-2xl font-display font-bold text-foreground mb-3">
                             <T>{item.experience.title}</T>
                           </h3>
 
@@ -119,7 +119,7 @@ export default function CarritoPage() {
                           </div>
 
                           <div className="text-right">
-                            <p className="text-xl font-serif font-semibold text-foreground">{formatPrice(item.totalPrice)}</p>
+                            <p className="text-xl font-display font-bold text-foreground">{formatPrice(item.totalPrice)}</p>
                             <p className="text-[11px] font-medium text-primary"><T>IVA incluido</T></p>
                           </div>
                         </div>
@@ -131,8 +131,8 @@ export default function CarritoPage() {
 
               <aside className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28">
                 <div className="bg-card border border-border rounded-3xl p-7 shadow-md">
-                  <h2 className="text-xl font-serif font-semibold text-foreground mb-6 pb-4 border-b border-border">
-                    <T>Resumen</T>
+                  <h2 className="text-xl font-display font-bold text-foreground mb-6 pb-4 border-b border-border">
+                    <T>Resumen de compra</T>
                   </h2>
                   <div className="space-y-3 mb-6 text-sm">
                     <div className="flex justify-between text-muted-foreground">
@@ -146,13 +146,13 @@ export default function CarritoPage() {
                   </div>
                   <div className="pt-4 border-t border-border mb-7">
                     <span className="text-xs font-medium text-muted-foreground block mb-1"><T>Total a pagar</T></span>
-                    <span className="text-4xl font-serif font-semibold text-foreground">{formatPrice(cart.total)}</span>
+                    <span className="text-4xl font-display font-bold text-foreground">{formatPrice(cart.total)}</span>
                   </div>
                   <Link
                     href={`/${locale}/checkout`}
                     className="flex items-center justify-center w-full py-4 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm transition-colors gap-2.5 shadow-md"
                   >
-                    <T>Continuar al pago</T>
+                    <T>Ir al pago seguro</T>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

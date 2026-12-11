@@ -8,28 +8,28 @@ import { HelpCircle } from "lucide-react";
 export default function SobreNosotrosPage() {
   const faqs = [
     {
-      q: "¿Cómo reservo mi lugar en una ruta?",
-      a: "Elige la experiencia que te interese y selecciona tu fecha en línea, o escríbenos para armar un plan a la medida. En menos de 24 horas confirmamos disponibilidad y te compartimos tu enlace seguro de pago."
+      q: "¿Cómo puedo apartar mi lugar en una experiencia?",
+      a: "Selecciona la ruta que prefieras y elige tu fecha directamente en línea, o escríbenos para diseñar un recorrido privado. Confirmamos disponibilidad en menos de 24 horas y te enviamos tu enlace de pago seguro."
     },
     {
-      q: "¿Qué incluye el precio publicado?",
-      a: "Todas las tarifas están en pesos mexicanos con IVA incluido e integran anfitriones locales, degustaciones programadas, accesos y traslados internos señalados en la ficha. Hospedaje y vuelos solo se incluyen en rutas de varios días cuando así se indica."
+      q: "¿Qué cubren las tarifas publicadas?",
+      a: "Todos nuestros precios están en pesos mexicanos (MXN) con IVA incluido. Integran anfitriones locales, degustaciones, entradas y traslados internos indicados en cada ficha. Vuelos y hospedaje aplican solo en circuitos de varios días donde se especifique."
     },
     {
-      q: "¿Organizan experiencias privadas o para grupos?",
-      a: "Sí. Preparamos recorridos privados para parejas, familias o equipos de trabajo, ajustando fechas, ritmo y nivel de privacidad."
+      q: "¿Se pueden organizar salidas privadas o corporativas?",
+      a: "Claro. Adaptamos cualquier recorrido para parejas, familias o grupos de empresa, ajustando horarios, ritmo y logística según sus necesidades."
     },
     {
-      q: "¿Qué métodos de pago aceptan y cómo funcionan las cancelaciones?",
-      a: "Aceptamos tarjetas Visa, Mastercard y transferencia bancaria. Puedes cancelar con reembolso total hasta 14 días antes en rutas estándar (consulta nuestra política de reembolso para rutas de varios días o viajes a la medida)."
+      q: "¿Qué métodos de pago aceptan y cuál es la política de cambios?",
+      a: "Aceptamos tarjetas Visa, Mastercard y transferencias. Puedes cancelar con reembolso total hasta 14 días naturales antes de iniciar una ruta estándar (revisa las condiciones específicas para viajes a la medida o de varios días)."
     },
     {
-      q: "¿Hay recorridos disponibles en inglés?",
-      a: "Nuestros anfitriones hablan español de forma nativa y contamos con guías bilingües español/inglés bajo solicitud previa al momento de reservar."
+      q: "¿Cuentan con experiencias en inglés?",
+      a: "Nuestros anfitriones operan en español de forma habitual y disponemos de guías bilingües español/inglés solicitándolo al momento de tu reserva."
     },
     {
-      q: "¿Pueden adaptar el menú por alergias o dieta?",
-      a: "Por supuesto. Atendemos opciones vegetarianas, veganas o libres de alérgenos siempre que nos avises con anticipación para coordinarlo con las cocineras y anfitriones."
+      q: "¿Atienden alergias o preferencias alimentarias?",
+      a: "Sí. Podemos coordinar menús vegetarianos, veganos o libres de alérgenos si nos lo indicas con anticipación en tu reserva."
     }
   ];
 
@@ -40,60 +40,56 @@ export default function SobreNosotrosPage() {
       <main className="flex-1 w-full relative z-10 pt-32 pb-24">
         <div className="max-w-screen-xl mx-auto px-6 lg:px-8">
 
-          {/* Introducción */}
           <section className="max-w-3xl mb-12">
             <span className="inline-block px-3.5 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold mb-4">
-              <T>Sobre Destinos Claros</T>
+              <T>Sobre Reserva Viajes</T>
             </span>
-            <h1 className="text-4xl md:text-6xl font-serif font-semibold text-foreground leading-tight mb-5">
-              <T>Viajes gastronómicos contados con honestidad.</T>
+            <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground leading-tight mb-5">
+              <T>Rutas auténticas, claras y sin contratiempos.</T>
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              <T>Conectamos a viajeros curiosos con cocineras tradicionales, productores y comunidades de México bajo una regla simple: claridad total en cada paso.</T>
+              <T>Enlazamos a viajeros con cocineras tradicionales, productores y anfitriones locales en México con logística transparente desde el primer clic.</T>
             </p>
           </section>
 
-          {/* Imagen Panorámica */}
           <figure className="w-full h-[42vh] md:h-[58vh] relative overflow-hidden rounded-[2rem] bg-muted mb-16 border border-border shadow-md">
             <img
-              src="https://images.unsplash.com/photo-1683771419683-d6bd7835cc48?q=80&w=2000&auto=format&fit=crop"
-              alt="Cocina tradicional y hospitalidad en Oaxaca, México"
+              src="https://images.unsplash.com/photo-1764555470026-68c2bd8e200e?q=80&w=1600&auto=format&fit=crop"
+              alt="Experiencias gastronómicas y hospitalidad local con Reserva Viajes"
               className="w-full h-full object-cover"
             />
           </figure>
 
-          {/* Propósito */}
           <section className="grid lg:grid-cols-12 gap-8 lg:gap-12 mb-20 bg-card border border-border rounded-3xl p-8 md:p-12 shadow-sm">
             <div className="lg:col-span-4">
               <span className="text-xs font-semibold text-primary uppercase tracking-wider block mb-2">
-                <T>Nuestra filosofía</T>
+                <T>Nuestra manera de viajar</T>
               </span>
-              <h2 className="text-2xl md:text-3xl font-serif font-semibold text-foreground">
-                <T>Raíz, mesa y trato justo</T>
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                <T>Hospitalidad directa y trato justo</T>
               </h2>
             </div>
             <div className="lg:col-span-8 space-y-5 text-muted-foreground text-base leading-relaxed">
               <p className="text-foreground text-lg font-medium leading-relaxed">
-                <T>El verdadero valor de un destino está en las personas que cultivan la tierra, encienden el fogón y comparten su historia sin guiones turísticos.</T>
+                <T>Creemos que conocer un lugar empieza por sentarse a la mesa con quienes mantienen vivas sus tradiciones culinarias y culturales.</T>
               </p>
               <p>
-                <T>En Destinos Claros trabajamos de forma directa con familias, mercados, fincas y talleres locales. Así garantizamos que cada recorrido genere un beneficio real en la comunidad y que tú sepas exactamente qué esperar antes de viajar.</T>
+                <T>En Reserva Viajes colaboramos directamente con familias, mercados, fincas y talleres locales. Así aseguramos ingresos justos en cada comunidad y total claridad para ti antes de salir de viaje.</T>
               </p>
             </div>
           </section>
 
-          {/* Preguntas Frecuentes */}
           <section className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
               <span className="inline-flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-wider mb-3">
                 <HelpCircle className="w-4 h-4" />
                 <T>Preguntas frecuentes</T>
               </span>
-              <h2 className="text-3xl md:text-4xl font-serif font-semibold text-foreground leading-tight mb-3">
-                <T>Todo claro antes de salir</T>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground leading-tight mb-3">
+                <T>Resolvemos tus dudas</T>
               </h2>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                <T>Resolvemos las dudas más comunes sobre reservas, pagos y personalización.</T>
+                <T>Información esencial sobre reservaciones, pagos seguros y ajustes a la medida.</T>
               </p>
             </div>
 
@@ -105,7 +101,7 @@ export default function SobreNosotrosPage() {
                       0{i + 1}
                     </span>
                     <div>
-                      <h3 className="text-lg font-serif font-semibold text-foreground mb-2">
+                      <h3 className="text-lg font-display font-bold text-foreground mb-2">
                         <T>{faq.q}</T>
                       </h3>
                       <p className="text-sm md:text-base text-muted-foreground leading-relaxed">

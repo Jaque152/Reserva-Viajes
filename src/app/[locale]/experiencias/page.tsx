@@ -12,7 +12,7 @@ import { Experience, SupabaseExperienceResponse } from "@/lib/types";
 import { T } from "@/components/T";
 import { useT } from "@/hooks/useT";
 
-const BRAND_KEY = "destinos_claros";
+const BRAND_KEY = "reserva_viajes";
 
 type MultiBrandExperienceRow = SupabaseExperienceResponse & {
   brand_images?: Record<string, string[]> | null;
@@ -29,7 +29,7 @@ function ExperienciasContent() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(categoryParam);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const phSearch = useT("Buscar destino, ingrediente o ruta...");
+  const phSearch = useT("Buscar destino, sabor o actividad...");
 
   useEffect(() => {
     async function fetchData() {
@@ -115,10 +115,10 @@ function ExperienciasContent() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
             <div>
               <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary mb-3">
-                <T>Catálogo Destinos Claros</T>
+                <T>Selección Reserva Viajes</T>
               </span>
-              <h1 className="text-4xl md:text-6xl font-serif font-semibold text-foreground leading-tight">
-                <T>Rutas y experiencias</T>
+              <h1 className="text-4xl md:text-6xl font-display font-bold text-foreground leading-tight">
+                <T>Explora nuestros destinos</T>
               </h1>
             </div>
 
@@ -148,7 +148,7 @@ function ExperienciasContent() {
                     : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:border-primary/40'
                 }`}
               >
-                <T>Todas las rutas</T>
+                <T>Todas las opciones</T>
               </button>
 
               {categories.map((cat) => (
@@ -170,8 +170,8 @@ function ExperienciasContent() {
           {filteredExperiences.length === 0 ? (
             <div className="text-center py-24 px-6 bg-card border border-border rounded-3xl flex flex-col items-center justify-center">
               <Compass className="w-12 h-12 text-muted-foreground/40 mb-4" strokeWidth={1.5} />
-              <h3 className="text-2xl font-serif font-semibold text-foreground mb-2"><T>Sin resultados</T></h3>
-              <p className="text-muted-foreground text-sm"><T>Prueba con otro destino o limpia los filtros.</T></p>
+              <h3 className="text-2xl font-display font-bold text-foreground mb-2"><T>No encontramos coincidencias</T></h3>
+              <p className="text-muted-foreground text-sm"><T>Intenta con otra palabra clave o muestra todas las categorías.</T></p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -202,7 +202,7 @@ function ExperienciasContent() {
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-primary block mb-2">
                           <T>{exp.plan_type}</T>
                         </span>
-                        <h3 className="text-xl font-serif font-semibold text-foreground mb-3 leading-snug group-hover:text-primary transition-colors">
+                        <h3 className="text-xl font-display font-bold text-foreground mb-3 leading-snug group-hover:text-primary transition-colors">
                           <Link href={`/${locale}/experiencias/${exp.id}`}>
                             <T>{exp.title}</T>
                           </Link>
@@ -215,7 +215,7 @@ function ExperienciasContent() {
                       <div className="pt-4 border-t border-border flex items-center justify-between gap-4">
                         <div>
                           <span className="block text-[11px] text-muted-foreground"><T>Desde</T></span>
-                          <span className="text-lg font-serif font-semibold text-foreground">{formatPrice(exp.price)}</span>
+                          <span className="text-lg font-display font-bold text-foreground">{formatPrice(exp.price)}</span>
                         </div>
 
                         <Link

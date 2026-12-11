@@ -1,7 +1,7 @@
 "use client";
 import { T } from "@/components/T";
 import { useState } from "react";
-import { ArrowRight, Loader2, Check, AlertCircle, Mail, Clock } from "lucide-react";
+import { ArrowRight, Loader2, Check, AlertCircle, Mail } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocale } from 'next-intl';
 
@@ -20,10 +20,9 @@ export function Contact() {
 
     try {
       try {
-        // Optimizado para Supabase multi-marca: reutiliza `contact_messages_rutae` con columna `brand`
         const { error: dbError } = await supabase.from("contact_messages_rutae").insert([
           {
-            brand: "destinos_claros",
+            brand: "reserva_viajes",
             full_name: formData.name,
             email: formData.email,
             phone: formData.phone,
@@ -39,7 +38,7 @@ export function Contact() {
         body: JSON.stringify({
           type: "CONTACT",
           locale,
-          brand: "destinos_claros",
+          brand: "reserva_viajes",
           customerName: formData.name,
           email: formData.email,
           phone: formData.phone,
@@ -59,74 +58,57 @@ export function Contact() {
     }
   };
 
-  const inputStyles = "w-full bg-background border border-border rounded-xl px-4 py-3.5 text-sm md:text-base text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all";
+  const inputStyles = "w-full bg-background border border-border rounded-xl px-4 py-3 text-sm md:text-base text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/15 outline-none transition-all";
 
   return (
-    <section id="contacto" className="relative bg-background py-20 md:py-28 border-t border-border">
-      <div className="max-w-screen-xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <section id="contacto" className="relative bg-background py-20 md:py-28">
+      <div className="max-w-screen-lg mx-auto px-6 lg:px-8">
 
-          <div className="lg:col-span-5">
-            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary mb-3">
-              <T>Contacto directo</T>
-            </span>
-            <h2 className="text-3xl md:text-5xl font-serif font-semibold text-foreground leading-tight mb-5">
-              <T>Planeemos tu próxima</T> <span className="text-primary italic font-normal"><T>ruta</T></span>
-            </h2>
-            <p className="text-muted-foreground text-base leading-relaxed mb-8">
-              <T>
-                Cuéntanos qué destinos te interesan, cuántas personas viajan y qué te gustaría probar. Te enviaremos una propuesta clara en menos de 24 horas.
-              </T>
-            </p>
-
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card border border-border">
-                <div className="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground font-medium"><T>Correo electrónico</T></p>
-                  <a href="mailto:hello@destinosclaros.com.mx" className="text-sm font-semibold text-foreground hover:text-primary transition-colors">
-                    hello@destinosclaros.com.mx
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card border border-border">
-                <div className="w-10 h-10 rounded-xl bg-secondary text-primary flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground font-medium"><T>Tiempo de respuesta</T></p>
-                  <p className="text-sm font-semibold text-foreground">
-                    <T>Menos de 24 horas hábiles</T>
-                  </p>
-                </div>
-              </div>
+        <div className="bg-card border border-border rounded-3xl overflow-hidden shadow-xl">
+          {/* Cabecera Turquesa */}
+          <div className="bg-gradient-to-r from-primary to-teal-700 p-8 md:p-12 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
+                <T>Atención personalizada</T>
+              </span>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-2">
+                <T>¿Tienes dudas sobre alguna ruta?</T>
+              </h2>
+              <p className="text-white/85 text-sm md:text-base max-w-xl">
+                <T>Escríbenos y te responderemos en menos de 24 horas con opciones y disponibilidad.</T>
+              </p>
             </div>
+            <a
+              href="mailto:cuentanos@reservaviajes.com.mx"
+              className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-semibold shrink-0 transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              cuentanos@reservaviajes.com.mx
+            </a>
           </div>
 
-          <div className="lg:col-span-7">
+          {/* Formulario */}
+          <div className="p-8 md:p-12">
             {submitStatus === 'success' ? (
-              <div className="bg-card border border-border rounded-3xl p-10 md:p-14 text-center shadow-sm">
-                <div className="w-14 h-14 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto mb-6">
+              <div className="py-10 text-center">
+                <div className="w-14 h-14 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto mb-5">
                   <Check className="w-7 h-7" />
                 </div>
-                <h3 className="text-3xl font-serif font-semibold text-foreground mb-3">
-                  <T>¡Mensaje recibido!</T>
+                <h3 className="text-2xl font-display font-bold text-foreground mb-2">
+                  <T>¡Mensaje enviado!</T>
                 </h3>
-                <p className="text-muted-foreground mb-8 text-base">
-                  <T>Nuestro equipo de Destinos Claros ya está revisando tu solicitud para responderte pronto.</T>
+                <p className="text-muted-foreground mb-7 text-base">
+                  <T>El equipo de Reserva Viajes recibió tu mensaje y te contactará muy pronto.</T>
                 </p>
                 <button
                   onClick={() => setSubmitStatus('idle')}
-                  className="px-6 py-3 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground text-xs font-semibold transition-colors"
+                  className="px-6 py-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground text-xs font-semibold transition-colors"
                 >
                   <T>Enviar otro mensaje</T>
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="bg-card border border-border rounded-3xl p-6 sm:p-10 shadow-sm flex flex-col gap-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 {submitStatus === 'error' && (
                   <div className="text-red-700 flex gap-3 items-center bg-red-50 p-4 rounded-xl border border-red-200 text-sm font-medium">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -134,20 +116,19 @@ export function Contact() {
                   </div>
                 )}
 
-                <div>
-                  <label className="block text-xs font-semibold text-foreground/80 mb-2">
-                    <T>Nombre completo</T>
-                  </label>
-                  <input
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className={inputStyles}
-                    placeholder={locale === 'en' ? 'Your name' : 'Tu nombre'}
-                  />
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid md:grid-cols-3 gap-5">
+                  <div>
+                    <label className="block text-xs font-semibold text-foreground/80 mb-2">
+                      <T>Nombre completo</T>
+                    </label>
+                    <input
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className={inputStyles}
+                      placeholder={locale === 'en' ? 'Your name' : 'Tu nombre'}
+                    />
+                  </div>
                   <div>
                     <label className="block text-xs font-semibold text-foreground/80 mb-2">
                       <T>Correo electrónico</T>
@@ -163,7 +144,7 @@ export function Contact() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-foreground/80 mb-2">
-                      <T>Teléfono o WhatsApp</T>
+                      <T>Teléfono</T>
                     </label>
                     <input
                       required
@@ -178,7 +159,7 @@ export function Contact() {
 
                 <div>
                   <label className="block text-xs font-semibold text-foreground/80 mb-2">
-                    <T>¿Qué experiencia tienes en mente?</T>
+                    <T>Tu mensaje</T>
                   </label>
                   <textarea
                     required
@@ -186,25 +167,25 @@ export function Contact() {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={4}
                     className={`${inputStyles} resize-none`}
-                    placeholder={locale === 'en' ? 'Tell us your dates, group size, and destinations...' : 'Cuéntanos fechas tentativas, número de personas y destinos...'}
+                    placeholder={locale === 'en' ? 'Tell us about your trip...' : 'Cuéntanos qué destino o experiencia buscas...'}
                   />
                 </div>
 
-                <div className="pt-2">
+                <div className="flex justify-end">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all flex items-center justify-center gap-3 disabled:opacity-50 shadow-md"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 shadow-md"
                   >
-                    {isSubmitting ? <Loader2 className="animate-spin w-4 h-4" /> : <T>Enviar mensaje</T>}
+                    {isSubmitting ? <Loader2 className="animate-spin w-4 h-4" /> : <T>Enviar consulta</T>}
                     {!isSubmitting && <ArrowRight className="w-4 h-4" />}
                   </button>
                 </div>
               </form>
             )}
           </div>
-
         </div>
+
       </div>
     </section>
   );

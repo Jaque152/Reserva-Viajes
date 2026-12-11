@@ -13,18 +13,18 @@ const ETOMIN_PASSWORD = process.env.ETOMIN_PASSWORD;
 const ETOMIN_API_URL = 'https://pagos.etomin.com/api/v1';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'Destinos Claros <hello@destinosclaros.com.mx>';
-const ADMIN_EMAIL = process.env.ADMIN_NOTIFICATION_EMAIL || 'hello@destinosclaros.com.mx';
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'Reserva Viajes <cuentanos@reservaviajes.com.mx>';
+const ADMIN_EMAIL = process.env.ADMIN_NOTIFICATION_EMAIL || 'cuentanos@reservaviajes.com.mx';
 
-// Paleta "Sol de Oaxaca & Agave" — Destinos Claros
-const bgLinen = '#FAF7F2';
+// Paleta "Turquesa Caribe & Azul Marino" — Reserva Viajes
+const bgGlacier = '#F7FAFA';
 const cardWhite = '#FFFFFF';
-const textDark = '#2C221E';
-const textMuted = '#7A6C63';
-const borderWarm = '#E8DFD5';
-const primaryTerracotta = '#CF4E26';
-const secondarySage = '#E3ECE7';
-const secondaryText = '#233E31';
+const textMarine = '#0F2933';
+const textMuted = '#566E76';
+const borderWater = '#D6E6E8';
+const primaryTurquoise = '#0D9488';
+const secondaryWater = '#E0F2F1';
+const secondaryText = '#115E59';
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0 }).format(price);
@@ -48,8 +48,8 @@ export async function POST(req: Request) {
       throw new Error("Credenciales de Etomin no configuradas.");
     }
 
-    const activeBrand = brand || 'destinos_claros';
-    const tempReferenceId = `DC-${Date.now()}`;
+    const activeBrand = brand || 'reserva_viajes';
+    const tempReferenceId = `RV-${Date.now()}`;
     const clientIp = req.headers.get('x-forwarded-for') || '127.0.0.1';
 
     // 1. AUTENTICACIÓN (ETOMIN)
@@ -119,7 +119,7 @@ export async function POST(req: Request) {
       },
       cardData: { cardNumberToken: cardToken, cvv: cardInfo.cvv },
       items: etominItems,
-      redirectUrl: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://destinosclaros.com.mx'}`
+      redirectUrl: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://reservaviajes.com.mx'}`
     };
 
     const saleRes = await fetch(`${ETOMIN_API_URL}/sale`, {
@@ -173,36 +173,36 @@ export async function POST(req: Request) {
       if (validBookingItems.length > 0) await supabase.from('booking_items_rutae').insert(validBookingItems);
     }
 
-    // 5. CORREOS DESTINOS CLAROS (Verificando { error } del SDK de Resend)
+    // 5. CORREOS RESERVA VIAJES (Verificando { error } del SDK de Resend)
     const currentLocale = String(locale || 'es').toLowerCase();
     const isEnglish = currentLocale.startsWith('en');
 
     const subjectClient = isEnglish
-      ? `Booking Confirmed - Destinos Claros`
-      : `Reserva Confirmada - Destinos Claros`;
-    const confirmationBadge = isEnglish ? `BOOKING CONFIRMED` : `RESERVA CONFIRMADA`;
+      ? `Reservation Confirmed - Reserva Viajes`
+      : `Reserva Confirmada - Reserva Viajes`;
+    const confirmationBadge = isEnglish ? `RESERVATION CONFIRMED` : `RESERVA CONFIRMADA`;
     const confirmationText = isEnglish
-      ? "Your payment has been processed securely. Our local team will reach out shortly with your detailed itinerary and meeting instructions."
-      : "Tu pago se procesó con éxito. Nuestro equipo se pondrá en contacto muy pronto para compartirte tu itinerario detallado y punto de encuentro.";
+      ? "Your payment has been processed securely. Our local team will contact you shortly with your full itinerary and meeting instructions."
+      : "Tu pago se procesó de forma segura. Muy pronto nuestro equipo se pondrá en contacto contigo para enviarte tu itinerario y punto de encuentro.";
 
     const htmlClient = `
-      <div style="background-color: ${bgLinen}; padding: 40px 16px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: ${textDark};">
-        <div style="max-width: 600px; margin: 0 auto; background-color: ${cardWhite}; border: 1px solid ${borderWarm}; border-radius: 20px; overflow: hidden;">
-          <div style="padding: 36px 32px; text-align: center; border-bottom: 1px solid ${borderWarm};">
-            <h1 style="margin: 0; font-size: 28px; font-weight: 700; color: ${textDark}; letter-spacing: -0.5px;">
-              Destinos <span style="color: ${primaryTerracotta};">Claros</span>
+      <div style="background-color: ${bgGlacier}; padding: 40px 16px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: ${textMarine};">
+        <div style="max-width: 600px; margin: 0 auto; background-color: ${cardWhite}; border: 1px solid ${borderWater}; border-radius: 20px; overflow: hidden;">
+          <div style="padding: 36px 32px; text-align: center; border-bottom: 1px solid ${borderWater};">
+            <h1 style="margin: 0; font-size: 28px; font-weight: 700; color: ${textMarine}; letter-spacing: -0.5px;">
+              Reserva <span style="color: ${primaryTurquoise};">Viajes</span>
             </h1>
             <p style="margin: 8px 0 0; font-size: 12px; color: ${textMuted};">
-              destinosclaros.com.mx
+              reservaviajes.com.mx
             </p>
           </div>
 
           <div style="padding: 36px 32px;">
-            <span style="display: inline-block; background-color: ${secondarySage}; color: ${secondaryText}; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;">
+            <span style="display: inline-block; background-color: ${secondaryWater}; color: ${secondaryText}; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;">
               ${confirmationBadge}
             </span>
 
-            <h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700; color: ${textDark};">
+            <h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700; color: ${textMarine};">
               ${isEnglish ? 'Hello' : 'Hola'} ${contactInfo.firstName},
             </h2>
             <p style="font-size: 15px; line-height: 1.7; color: ${textMuted}; margin: 0 0 28px;">
@@ -212,22 +212,22 @@ export async function POST(req: Request) {
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 28px;">
               <tbody>
                 ${!manualFolioData ? cart.items.map((item: CartItem) => `
-                  <tr style="border-bottom: 1px solid ${borderWarm};">
+                  <tr style="border-bottom: 1px solid ${borderWater};">
                     <td style="padding: 16px 0;">
-                      <p style="margin: 0; font-weight: 700; font-size: 15px; color: ${textDark};">${item.experience.title}</p>
-                      <p style="margin: 6px 0 0; font-size: 12px; color: ${textMuted};">📅 ${item.date} &nbsp;·&nbsp; 👤 ${item.people} ${isEnglish ? 'guests' : 'personas'}</p>
+                      <p style="margin: 0; font-weight: 700; font-size: 15px; color: ${textMarine};">${item.experience.title}</p>
+                      <p style="margin: 6px 0 0; font-size: 12px; color: ${textMuted};">📅 ${item.date} &nbsp;·&nbsp; 👤 ${item.people} ${isEnglish ? 'travelers' : 'viajeros'}</p>
                     </td>
-                    <td style="padding: 16px 0; text-align: right; font-weight: 700; font-size: 15px; color: ${textDark}; white-space: nowrap;">
+                    <td style="padding: 16px 0; text-align: right; font-weight: 700; font-size: 15px; color: ${textMarine}; white-space: nowrap;">
                       ${formatPrice(item.totalPrice)}
                     </td>
                   </tr>
                 `).join('') : `
-                  <tr style="border-bottom: 1px solid ${borderWarm};">
+                  <tr style="border-bottom: 1px solid ${borderWater};">
                     <td style="padding: 16px 0;">
-                      <p style="margin: 0; font-weight: 700; font-size: 15px; color: ${textDark};">${isEnglish ? "Tailored Trip" : "Viaje a la Medida"}</p>
+                      <p style="margin: 0; font-weight: 700; font-size: 15px; color: ${textMarine};">${isEnglish ? "Tailored Trip" : "Viaje a la Medida"}</p>
                       <p style="margin: 6px 0 0; font-size: 12px; color: ${textMuted};">Folio: ${manualFolioData.folio}</p>
                     </td>
-                    <td style="padding: 16px 0; text-align: right; font-weight: 700; font-size: 15px; color: ${textDark}; white-space: nowrap;">
+                    <td style="padding: 16px 0; text-align: right; font-weight: 700; font-size: 15px; color: ${textMarine}; white-space: nowrap;">
                       ${formatPrice(manualFolioData.amount)}
                     </td>
                   </tr>
@@ -235,27 +235,27 @@ export async function POST(req: Request) {
               </tbody>
             </table>
 
-            <div style="background-color: ${bgLinen}; border-radius: 14px; padding: 20px 24px; text-align: right; margin-bottom: 28px;">
+            <div style="background-color: ${bgGlacier}; border-radius: 14px; padding: 20px 24px; text-align: right; margin-bottom: 28px;">
               <span style="font-size: 12px; font-weight: 600; color: ${textMuted}; display: block; margin-bottom: 4px;">
                 ${isEnglish ? "Total Paid (VAT included)" : "Total Pagado (IVA incluido)"}
               </span>
-              <span style="font-size: 30px; font-weight: 700; color: ${textDark};">
+              <span style="font-size: 30px; font-weight: 700; color: ${textMarine};">
                 ${formattedTotal}
               </span>
             </div>
 
-            <div style="border-top: 1px solid ${borderWarm}; padding-top: 20px;">
+            <div style="border-top: 1px solid ${borderWater}; padding-top: 20px;">
               <h3 style="margin: 0 0 10px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: ${textMuted};">
                 ${isEnglish ? "Billing & Contact Details" : "Datos de contacto y facturación"}
               </h3>
-              <p style="margin: 4px 0; font-size: 13px; color: ${textDark};">${contactInfo.email} &nbsp;|&nbsp; ${contactInfo.phone}</p>
+              <p style="margin: 4px 0; font-size: 13px; color: ${textMarine};">${contactInfo.email} &nbsp;|&nbsp; ${contactInfo.phone}</p>
               <p style="margin: 4px 0; font-size: 13px; color: ${textMuted};">${billingInfo.direccion}, ${billingInfo.localidad}, ${billingInfo.codigo_postal}</p>
             </div>
           </div>
 
-          <div style="padding: 20px 32px; text-align: center; background-color: ${bgLinen}; border-top: 1px solid ${borderWarm};">
+          <div style="padding: 20px 32px; text-align: center; background-color: ${bgGlacier}; border-top: 1px solid ${borderWater};">
             <p style="margin: 0; font-size: 12px; color: ${textMuted};">
-              © ${new Date().getFullYear()} Destinos Claros · hello@destinosclaros.com.mx
+              © ${new Date().getFullYear()} Reserva Viajes · cuentanos@reservaviajes.com.mx
             </p>
           </div>
         </div>
@@ -273,16 +273,16 @@ export async function POST(req: Request) {
     }
 
     const htmlInternal = `
-      <div style="font-family: Arial, sans-serif; background-color: ${bgLinen}; color: ${textDark}; padding: 32px;">
-        <div style="max-width: 560px; margin: 0 auto; background-color: ${cardWhite}; border: 1px solid ${borderWarm}; border-radius: 16px; padding: 28px;">
-          <span style="display: inline-block; background-color: ${primaryTerracotta}; color: #ffffff; font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;">
-            DESTINOS CLAROS · ETOMIN
+      <div style="font-family: Arial, sans-serif; background-color: ${bgGlacier}; color: ${textMarine}; padding: 32px;">
+        <div style="max-width: 560px; margin: 0 auto; background-color: ${cardWhite}; border: 1px solid ${borderWater}; border-radius: 16px; padding: 28px;">
+          <span style="display: inline-block; background-color: ${primaryTurquoise}; color: #ffffff; font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;">
+            RESERVA VIAJES · ETOMIN
           </span>
-          <h2 style="margin: 0 0 8px; font-size: 22px; color: ${textDark};">Nueva reserva pagada: ${formattedTotal}</h2>
+          <h2 style="margin: 0 0 8px; font-size: 22px; color: ${textMarine};">Nueva reserva pagada: ${formattedTotal}</h2>
           <p style="color: ${textMuted}; font-size: 13px; margin: 0 0 20px;">
             ID Transacción: ${saleData.transactionId || saleData.authorizationNumber}
           </p>
-          <hr style="border: none; border-top: 1px solid ${borderWarm}; margin: 20px 0;"/>
+          <hr style="border: none; border-top: 1px solid ${borderWater}; margin: 20px 0;"/>
           <p style="margin: 6px 0; font-size: 14px;"><strong>Cliente:</strong> ${contactInfo.firstName} ${contactInfo.lastName}</p>
           <p style="margin: 6px 0; font-size: 14px;"><strong>Contacto:</strong> ${contactInfo.email} | ${contactInfo.phone}</p>
           <p style="margin: 6px 0; font-size: 14px;"><strong>Notas:</strong> ${orderNotes || 'Ninguna'}</p>
@@ -293,7 +293,7 @@ export async function POST(req: Request) {
     const { error: adminMailError } = await resend.emails.send({
       from: FROM_EMAIL,
       to: [ADMIN_EMAIL],
-      subject: `[DESTINOS CLAROS - RESERVA PAGADA] ${formattedTotal} - ${contactInfo.firstName}`,
+      subject: `[RESERVA VIAJES - RESERVA PAGADA] ${formattedTotal} - ${contactInfo.firstName}`,
       html: htmlInternal,
     });
     if (adminMailError) {

@@ -13,46 +13,46 @@ export default function PoliticasReembolso() {
       content: isEn ? `Effective date: December 2026` : `Fecha de vigencia: Diciembre 2026`,
     },
     {
-      heading: isEn ? "Section 1. Who Handles Requests" : "Sección 1. Quién atiende las solicitudes",
+      heading: isEn ? "Section 1. Support Channel" : "Sección 1. Canal de atención",
       content: isEn
-        ? `At Destinos Claros, located at Av. Bosque de los Cedros 100, Bosques de las Lomas, 05120 Mexico City, CDMX, website https://destinosclaros.com.mx, and email hello@destinosclaros.com.mx, we handle cancellation, rescheduling, and refund requests.`
-        : `En Destinos Claros, con domicilio en Av. Bosque de los Cedros 100, Bosques de las Lomas, 05120 Ciudad de México, CDMX, sitio https://destinosclaros.com.mx y correo hello@destinosclaros.com.mx, atendemos las solicitudes de cancelación, reprogramación y reembolso.`,
+        ? `Reserva Viajes, located at Av. Bosque de los Cedros 100, Bosques de las Lomas, 05120 Mexico City, CDMX, website https://reservaviajes.com.mx, and email cuentanos@reservaviajes.com.mx, processes all cancellation, rescheduling, and refund requests.`
+        : `En Reserva Viajes, con domicilio en Av. Bosque de los Cedros 100, Bosques de las Lomas, 05120 Ciudad de México, CDMX, sitio https://reservaviajes.com.mx y correo cuentanos@reservaviajes.com.mx, atendemos todas las solicitudes de cancelación, cambio de fecha y reembolso.`,
     },
     {
-      heading: isEn ? "Section 2. Customer Cancellation 14 or More Days in Advance" : "Sección 2. Cancelación con 14 días o más de anticipación",
+      heading: isEn ? "Section 2. Cancellations 14 or More Days in Advance" : "Sección 2. Cancelación con 14 días o más de anticipación",
       content: isEn
-        ? `If cancellation is requested 14 or more calendar days before the experience begins, a refund of the amount paid will be issued, except for justified deductions corresponding to effectively non-recoverable charges already committed to third parties.`
-        : `Si la cancelación se solicita con 14 días naturales o más de anticipación respecto del inicio de la experiencia, procederá el reembolso del monto pagado, salvo deducciones justificadas por cargos efectivamente no recuperables ya comprometidos con terceros.`,
+        ? `When a cancellation is requested 14 or more calendar days before the scheduled start, a refund of the amount paid applies, minus any documented non-recoverable charges already committed to third-party suppliers.`
+        : `Cuando la cancelación se solicite con 14 días naturales o más de anticipación respecto al inicio de la experiencia, procederá el reembolso del monto pagado, salvo deducciones comprobables por cargos no recuperables ya comprometidos con terceros.`,
     },
     {
-      heading: isEn ? "Section 3. Customer Cancellation Less Than 14 Days in Advance" : "Sección 3. Cancelación con menos de 14 días de anticipación",
+      heading: isEn ? "Section 3. Cancellations Less Than 14 Days in Advance" : "Sección 3. Cancelación con menos de 14 días de anticipación",
       content: isEn
-        ? `If cancellation is requested within the 13 calendar days preceding the start of the experience, the refund may be partial or may not be applicable, depending on operational commitments already assumed.`
-        : `Si la cancelación se solicita dentro de los 13 días naturales previos al inicio de la experiencia, el reembolso podrá ser parcial o improcedente, según el nivel de compromiso operativo ya asumido.`,
+        ? `Requests submitted within the 13 calendar days prior to the experience may qualify for a partial refund or no refund, depending on operational commitments already assumed.`
+        : `Las solicitudes recibidas dentro de los 13 días naturales previos al inicio podrán ser objeto de reembolso parcial o improcedente, según los compromisos operativos ya cubiertos.`,
     },
     {
-      heading: isEn ? "Section 4. Multi-Day and Personalized Experiences" : "Sección 4. Rutas de varios días y experiencias personalizadas",
+      heading: isEn ? "Section 4. Multi-Day and Tailored Trips" : "Sección 4. Circuitos de varios días y viajes a la medida",
       content: isEn
-        ? `For multi-day routes or personalized experiences that include accommodation, transportation, or advance payments to third parties, cancellation conditions may be more restrictive as informed upon confirmation.`
-        : `En rutas de dos o más días o experiencias personalizadas que incluyan hospedaje, transporte o anticipos a terceros, las condiciones de cancelación podrán ser más restrictivas conforme a lo informado al confirmar.`,
+        ? `Multi-day itineraries or custom trips that include lodging, private transport, or advance supplier deposits may carry stricter cancellation terms as specified upon confirmation.`
+        : `En rutas de varios días o experiencias a la medida que integren hospedaje, transporte privado o anticipos a proveedores, podrán aplicar condiciones más estrictas informadas al momento de confirmar.`,
     },
     {
-      heading: isEn ? "Section 5. Operational, Weather, or Safety Cancellations" : "Sección 5. Causas operativas, climatológicas o de seguridad",
+      heading: isEn ? "Section 5. Weather, Safety, or Operational Cancellations" : "Sección 5. Causas climáticas, de seguridad u operativas",
       content: isEn
-        ? `If an experience cannot take place due to weather, safety concerns, or causes beyond Destinos Claros' control, a full refund of the amount paid for the experience not provided will apply.`
-        : `Si una experiencia no puede llevarse a cabo por clima, seguridad o causas ajenas al control de Destinos Claros, procederá el reembolso total del monto pagado por la experiencia no prestada.`,
+        ? `If an experience cannot operate due to weather, safety, or circumstances beyond Reserva Viajes' control, a full refund of the unprovided experience will be issued.`
+        : `Si una experiencia debe suspenderse por clima, seguridad o causas ajenas a Reserva Viajes, procederá el reembolso íntegro del importe pagado por la actividad no realizada.`,
     },
     {
-      heading: isEn ? "Section 6. How to Request a Cancellation or Refund" : "Sección 6. Cómo solicitar una cancelación o reembolso",
+      heading: isEn ? "Section 6. How to Submit a Request" : "Sección 6. Cómo solicitar un reembolso o cambio",
       content: isEn
-        ? `The request must be sent to hello@destinosclaros.com.mx with the subject line "Cancellation and/or Refund", including the reservation holder's name, experience, start date, amount paid, and reason. We will respond within 5 business days.`
-        : `La solicitud deberá enviarse a hello@destinosclaros.com.mx con el asunto “Cancelación y/o Reembolso”, indicando nombre del titular, experiencia, fecha de inicio, monto pagado y motivo. Responderemos dentro de 5 días hábiles.`,
+        ? `Email cuentanos@reservaviajes.com.mx with the subject "Cancellation and/or Refund", sharing the booking holder's name, experience, start date, amount paid, and reason. We respond within 5 business days.`
+        : `Envía un correo a cuentanos@reservaviajes.com.mx con el asunto “Cancelación y/o Reembolso”, indicando nombre del titular, experiencia, fecha de inicio, monto pagado y motivo. Responderemos en un máximo de 5 días hábiles.`,
     },
     {
       heading: isEn ? "Section 7. Chargebacks and Applicable Law" : "Sección 7. Contracargos y ley aplicable",
       content: isEn
-        ? `Before initiating a chargeback, please contact Destinos Claros directly at hello@destinosclaros.com.mx. This policy is governed by the laws of the United Mexican States.`
-        : `Antes de promover un contracargo, te pedimos agotar primero el canal directo con Destinos Claros en hello@destinosclaros.com.mx. Esta política se rige por las leyes de los Estados Unidos Mexicanos.`,
+        ? `Before initiating a chargeback, please contact Reserva Viajes directly at cuentanos@reservaviajes.com.mx. This policy is governed by the laws of the United Mexican States.`
+        : `Antes de iniciar un contracargo bancario, te pedimos contactarnos primero en cuentanos@reservaviajes.com.mx. Esta política se rige por las leyes de los Estados Unidos Mexicanos.`,
     },
   ];
 

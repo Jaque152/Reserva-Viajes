@@ -46,7 +46,7 @@ function CheckoutContent() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           locale,
-          brand: 'destinos_claros',
+          brand: 'reserva_viajes',
           contactInfo,
           billingInfo,
           orderNotes: addNotes ? orderNotes : null,
@@ -85,15 +85,15 @@ function CheckoutContent() {
           <div className="w-16 h-16 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto mb-6">
             <Check className="w-8 h-8" />
           </div>
-          <h1 className="text-4xl font-serif font-semibold mb-4 text-foreground"><T>¡Reserva confirmada!</T></h1>
+          <h1 className="text-4xl font-display font-bold mb-4 text-foreground"><T>¡Tu viaje está confirmado!</T></h1>
           <p className="text-muted-foreground mb-10 text-base leading-relaxed">
-            <T>Tu pago ha sido procesado de forma segura vía Etomin. Muy pronto recibirás tu itinerario y detalles por correo.</T>
+            <T>Procesamos tu pago de forma segura mediante Etomin. En breve recibirás en tu correo tu itinerario completo y puntos de encuentro.</T>
           </p>
           <Link
             href={`/${locale}/`}
             className="inline-flex items-center justify-center w-full py-4 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-colors shadow-md"
           >
-            <T>Volver al inicio</T>
+            <T>Regresar al inicio</T>
           </Link>
         </div>
       </main>
@@ -106,23 +106,22 @@ function CheckoutContent() {
         <div className="mb-12">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold mb-4">
             <Lock className="w-3.5 h-3.5 text-primary" />
-            <T>Último paso</T>
+            <T>Confirmación final</T>
           </span>
-          <h1 className="text-4xl md:text-5xl font-serif font-semibold text-foreground">
-            <T>Finaliza tu reserva</T>
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground">
+            <T>Completa tu reservación</T>
           </h1>
         </div>
 
         <form onSubmit={handleSubmit} className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7 xl:col-span-8 space-y-8">
 
-            {/* Datos del Titular */}
             <div className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm">
-              <h2 className="text-xl font-serif font-semibold text-foreground mb-6 flex items-center gap-3">
+              <h2 className="text-xl font-display font-bold text-foreground mb-6 flex items-center gap-3">
                 <span className="w-9 h-9 rounded-xl bg-secondary text-primary flex items-center justify-center">
                   <User className="w-4 h-4" />
                 </span>
-                <T>Datos de contacto</T>
+                <T>Información del titular</T>
               </h2>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div><label className={labelClass}><T>Nombre</T></label><input value={contactInfo.firstName} onChange={(e)=>setContactInfo({...contactInfo, firstName:e.target.value})} required className={inputClass} /></div>
@@ -132,13 +131,12 @@ function CheckoutContent() {
               </div>
             </div>
 
-            {/* Facturación */}
             <div className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm">
-              <h2 className="text-xl font-serif font-semibold text-foreground mb-6 flex items-center gap-3">
+              <h2 className="text-xl font-display font-bold text-foreground mb-6 flex items-center gap-3">
                 <span className="w-9 h-9 rounded-xl bg-secondary text-primary flex items-center justify-center">
                   <MapPin className="w-4 h-4" />
                 </span>
-                <T>Dirección de facturación</T>
+                <T>Datos de facturación</T>
               </h2>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="sm:col-span-2"><label className={labelClass}><T>País / Región</T></label><input required value={billingInfo.pais} onChange={(e)=>setBillingInfo({...billingInfo, pais:e.target.value})} className={inputClass} /></div>
@@ -151,27 +149,26 @@ function CheckoutContent() {
               <div className="mt-6 pt-6 border-t border-border">
                 <label className="flex items-center gap-3 cursor-pointer text-foreground/80 text-sm font-medium">
                   <input type="checkbox" checked={addNotes} onChange={(e)=>setAddNotes(e.target.checked)} className="w-4 h-4 rounded accent-primary" />
-                  <T>Agregar notas o alergias alimentarias (opcional)</T>
+                  <T>Añadir notas de viaje o alergias alimentarias (opcional)</T>
                 </label>
                 {addNotes && (
                   <textarea
                     value={orderNotes}
                     onChange={(e) => setOrderNotes(e.target.value)}
                     className={`${inputClass} mt-4 min-h-[90px] resize-none`}
-                    placeholder="Alergias, restricciones o peticiones especiales..."
+                    placeholder="Indícanos alergias, restricciones o requerimientos especiales..."
                   />
                 )}
               </div>
             </div>
 
-            {/* Pago */}
             <div className="bg-card border border-border rounded-3xl p-6 md:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-border">
-                <h2 className="text-xl font-serif font-semibold text-foreground flex items-center gap-3">
+                <h2 className="text-xl font-display font-bold text-foreground flex items-center gap-3">
                   <span className="w-9 h-9 rounded-xl bg-secondary text-primary flex items-center justify-center">
                     <CreditCard className="w-4 h-4" />
                   </span>
-                  <T>Pago seguro</T>
+                  <T>Método de pago</T>
                 </h2>
                 <div className="flex items-center gap-2.5">
                   <span className="text-[11px] font-medium text-muted-foreground">Powered by</span>
@@ -181,7 +178,7 @@ function CheckoutContent() {
 
               <div className="grid gap-5">
                 <div><label className={labelClass}><T>Número de tarjeta</T></label><input required maxLength={19} value={cardInfo.number} onChange={(e)=>setCardInfo({...cardInfo, number: e.target.value.replace(/\D/g, '')})} className={`${inputClass} font-mono tracking-wider`} placeholder="0000 0000 0000 0000" /></div>
-                <div><label className={labelClass}><T>Nombre en la tarjeta</T></label><input required value={cardInfo.name} onChange={(e)=>setCardInfo({...cardInfo, name: e.target.value.toUpperCase()})} className={inputClass} placeholder="NOMBRE APELLIDO" /></div>
+                <div><label className={labelClass}><T>Nombre del titular</T></label><input required value={cardInfo.name} onChange={(e)=>setCardInfo({...cardInfo, name: e.target.value.toUpperCase()})} className={inputClass} placeholder="NOMBRE APELLIDO" /></div>
                 <div className="grid grid-cols-2 gap-5">
                   <div><label className={labelClass}><T>Vencimiento</T></label><input required maxLength={5} value={cardInfo.expiry} onChange={handleExpiryChange} placeholder="MM/AA" className={`${inputClass} font-mono tracking-wider text-center`} /></div>
                   <div><label className={labelClass}><T>CVV</T></label><input type="password" required maxLength={4} value={cardInfo.cvv} onChange={(e)=>setCardInfo({...cardInfo, cvv: e.target.value.replace(/\D/g, '')})} className={`${inputClass} font-mono tracking-wider text-center`} placeholder="123" /></div>
@@ -192,7 +189,7 @@ function CheckoutContent() {
                 <div className="flex items-center gap-3">
                   <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    <T>Tus datos viajan cifrados de extremo a extremo y están protegidos por Etomin.</T>
+                    <T>Tu transacción está cifrada de extremo a extremo y respaldada por Etomin.</T>
                   </p>
                 </div>
                 <img src="/etomin_secbadge.svg" alt="Etomin Secure Payment" className="h-9 object-contain opacity-80" />
@@ -201,18 +198,17 @@ function CheckoutContent() {
 
           </div>
 
-          {/* Resumen */}
           <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28">
             <div className="bg-card border border-border rounded-3xl p-7 shadow-md">
-              <h2 className="text-xl font-serif font-semibold text-foreground mb-5 pb-4 border-b border-border">
-                <T>Resumen de reserva</T>
+              <h2 className="text-xl font-display font-bold text-foreground mb-5 pb-4 border-b border-border">
+                <T>Detalle de tu reserva</T>
               </h2>
               <div className="space-y-4 mb-6 pb-6 border-b border-border">
                 {cart.items.map((item, index) => (
                   <div key={index} className="flex justify-between text-sm items-start gap-4">
                     <div>
                       <p className="font-medium text-foreground"><T>{item.experience.title}</T></p>
-                      <span className="text-xs text-muted-foreground">{item.people} <T>personas</T></span>
+                      <span className="text-xs text-muted-foreground">{item.people} <T>viajeros</T></span>
                     </div>
                     <span className="font-semibold text-foreground whitespace-nowrap">{formatPrice(item.totalPrice)}</span>
                   </div>
@@ -220,7 +216,7 @@ function CheckoutContent() {
               </div>
               <div className="mb-6">
                 <span className="text-xs font-medium text-muted-foreground block mb-1"><T>Total a pagar (IVA incluido)</T></span>
-                <div className="text-3xl md:text-4xl font-serif font-semibold text-foreground tracking-tight">{formatPrice(finalTotal)}</div>
+                <div className="text-3xl md:text-4xl font-display font-bold text-foreground tracking-tight">{formatPrice(finalTotal)}</div>
               </div>
               <button
                 type="submit"
